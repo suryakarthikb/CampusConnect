@@ -125,6 +125,7 @@ class FakeSupabase:
         }
         self.event_lock = threading.Lock()
         self.count_rpc_available = True
+        self.atomic_rpcs_available = True
 
     def table(self, name):
         return FakeQuery(self, name)
@@ -141,6 +142,8 @@ class FakeSupabase:
                 counts[row["event_id"]] = counts.get(row["event_id"], 0) + 1
             return SimpleNamespace(data=[{"event_id": event_id, "registered_count": count} for event_id, count in counts.items()])
         if name == "register_for_event":
+            if not self.atomic_rpcs_available:
+                raise db_error("Could not find the function public.register_for_event in the schema cache", "PGRST202")
             with self.event_lock:
                 student = next((u for u in self.tables["users"] if u["id"] == args["p_user_id"] and u["role"].lower() in {"student", "attendee"}), None)
                 if not student:
@@ -224,6 +227,12 @@ class ApiWorkflowTests(unittest.TestCase):
         response = self.client.get("/api/events")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json[0]["registered_count"], 1)
+
+    def test_registration_explains_when_the_required_migration_is_missing(self):
+        self.db.atomic_rpcs_available = False
+        response = self.client.post("/api/registrations", json={"user_id": STUDENT_1, "event_id": EVENT_1})
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("registration_capacity.sql", response.json["error"])
 
     def test_simultaneous_requests_never_overbook(self):
         self.db.tables["events"][0]["capacity"] = 1

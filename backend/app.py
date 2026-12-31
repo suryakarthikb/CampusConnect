@@ -35,6 +35,12 @@ def error(message, status):
     return jsonify({"error": message}), status
 
 
+def migration_required(exc):
+    message = str(getattr(exc, "message", "")).lower()
+    code = str(getattr(exc, "code", ""))
+    return code == "PGRST202" or "schema cache" in message
+
+
 def valid_uuid(value):
     try:
         return str(UUID(str(value)))
@@ -167,6 +173,8 @@ def create_registration():
         return jsonify(row), 201
     except APIError as exc:
         message = exc.message.lower()
+        if migration_required(exc):
+            return error("Apply database/registration_capacity.sql in Supabase before using registration writes.", 503)
         if any(reason in message for reason in ("already registered", "at capacity", "closed", "unique", "duplicate")):
             return error(exc.message, 409)
         if "not found" in message:
@@ -283,6 +291,8 @@ def update_event(event_id):
         return jsonify(event_with_count(row, counts))
     except APIError as exc:
         message = exc.message.lower()
+        if migration_required(exc):
+            return error("Apply database/registration_capacity.sql in Supabase before editing events.", 503)
         if "capacity" in message:
             return error(exc.message, 409)
         if "not found" in message:
@@ -318,6 +328,8 @@ def delete_event(event_id):
         return jsonify({"deleted": True})
     except APIError as exc:
         message = exc.message.lower()
+        if migration_required(exc):
+            return error("Apply database/registration_capacity.sql in Supabase before deleting events.", 503)
         if "not found" in message:
             return error(exc.message, 404)
         if "only the event organizer" in message:
