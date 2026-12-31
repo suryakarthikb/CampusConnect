@@ -9,9 +9,30 @@ create unique index if not exists registrations_one_per_user_event
 create index if not exists registrations_user_id_idx
     on public.registrations (user_id);
 
+-- The app uses the anon role by design. Let it create events and cancel
+-- registrations through the Flask API. Registration inserts and event edits
+-- remain available only through the atomic RPCs below.
+grant select on public.users, public.events, public.registrations to anon;
+revoke update, delete on public.events from anon;
+revoke insert, update on public.registrations from anon;
+grant insert on public.events to anon;
+grant delete on public.registrations to anon;
+
+drop policy if exists campusconnect_anon_event_create on public.events;
+create policy campusconnect_anon_event_create
+    on public.events for insert to anon
+    with check (true);
+
+drop policy if exists campusconnect_anon_registration_cancel on public.registrations;
+create policy campusconnect_anon_registration_cancel
+    on public.registrations for delete to anon
+    using (true);
+
 create or replace function public.register_for_event(p_user_id uuid, p_event_id uuid)
 returns setof public.registrations
 language plpgsql
+security definer
+set search_path = ''
 as $$
 declare
     event_capacity integer;
@@ -69,6 +90,7 @@ begin
 end;
 $$;
 
+revoke all on function public.register_for_event(uuid, uuid) from public;
 grant execute on function public.register_for_event(uuid, uuid) to anon;
 
 create or replace function public.event_registration_counts()
@@ -81,11 +103,14 @@ as $$
      group by registrations.event_id;
 $$;
 
+revoke all on function public.event_registration_counts() from public;
 grant execute on function public.event_registration_counts() to anon;
 
 create or replace function public.delete_event_with_registrations(p_event_id uuid, p_organizer_id uuid)
 returns boolean
 language plpgsql
+security definer
+set search_path = ''
 as $$
 declare
     event_organizer uuid;
@@ -110,6 +135,7 @@ begin
 end;
 $$;
 
+revoke all on function public.delete_event_with_registrations(uuid, uuid) from public;
 grant execute on function public.delete_event_with_registrations(uuid, uuid) to anon;
 
 create or replace function public.update_event_details(
@@ -121,6 +147,8 @@ create or replace function public.update_event_details(
 )
 returns setof public.events
 language plpgsql
+security definer
+set search_path = ''
 as $$
 declare
     event_organizer uuid;
@@ -142,6 +170,9 @@ begin
     end if;
 
     if p_capacity is not null then
+        if p_capacity < 1 then
+            raise exception 'capacity must be a positive integer' using errcode = 'P0001';
+        end if;
         select count(*) into current_count
           from public.registrations where event_id = p_event_id;
         if current_count > p_capacity then
@@ -161,4 +192,5 @@ begin
 end;
 $$;
 
+revoke all on function public.update_event_details(uuid, uuid, text, integer, text) from public;
 grant execute on function public.update_event_details(uuid, uuid, text, integer, text) to anon;

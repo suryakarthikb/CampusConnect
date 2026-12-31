@@ -60,7 +60,7 @@ Copy `frontend/.env.example` to `frontend/.env` if the API is not at `http://127
 
 For Vercel, import the repository with **Root Directory** set to `frontend`. The included `frontend/vercel.json` sets Vite, `npm ci --include=dev`, `npm run build`, the `dist` output directory, and an SPA rewrite to `index.html`. Add `VITE_API_URL` in Vercel's Production and Preview environments with `https://campusconnect-4z3j.onrender.com` (the backend origin, without `/api`). The app refuses non-HTTPS API URLs in production and displays an actionable error if the variable is missing.
 
-Before using registrations, apply [`database/registration_capacity.sql`](database/registration_capacity.sql) in the Supabase SQL Editor. It adds unique and lookup indexes, exact registration counts, and atomic RPCs for registration, event edits, and event deletion. Supabase grants and Row Level Security policies still need to allow the required `anon` operations; the app uses the publishable key and does not authenticate users.
+Before using registrations, apply [`database/registration_capacity.sql`](database/registration_capacity.sql) in the Supabase SQL Editor. It adds unique and lookup indexes, exact registration counts, atomic RPCs for registration, event edits, and event deletion, and the RLS/grants required by the no-login app. Registration inserts and event edits/deletes use atomic RPCs; the app uses the publishable key and does not authenticate users.
 
 Run the local workflow checks with `npm test` from `frontend/` and `python -m unittest discover -s tests -v` from `backend/`.
 
