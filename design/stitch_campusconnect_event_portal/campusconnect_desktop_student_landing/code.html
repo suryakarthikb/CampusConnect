@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — Campus Events</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#00A6E0',
+        'on-secondary-container': '#00374D',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-dim': '#10131A',
+        'surface-bright': '#363940',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#191C22',
+        'surface-container': '#1D2026',
+        'surface-container-high': '#272A31',
+        'surface-container-highest': '#32353C',
+        'on-surface': '#E1E2EB',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2EB',
+        'inverse-on-surface': '#2E3037',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'pure-white': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ambient-glow {
+      background: radial-gradient(65% 42% at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(11, 14, 20, 0) 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] relative overflow-x-hidden pb-28 md:pb-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-96"></div>
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant/40 bg-surface-container-lowest/80 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full">
+          <span class="w-9 h-9 rounded-full bg-primary-container/90 border border-primary/40 flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white tracking-tight">CampusConnect</span>
+        </a>
+
+        <!-- Desktop Compact Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs bg-surface-container-high/70 border border-outline-variant/50 rounded-full p-gutter-xs backdrop-blur-md">
+          <button type="button" data-nav="explore" class="nav-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Explore</span>
+          </button>
+          <button type="button" data-nav="saved" class="nav-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-pure-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">My RSVPs</span>
+          </button>
+          <button type="button" data-nav="create" data-role-only="organizer,admin" hidden class="nav-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-pure-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Create</span>
+          </button>
+          <button type="button" data-nav="participants" data-role-only="organizer,admin" hidden class="nav-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-pure-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Participants</span>
+          </button>
+          <button type="button" data-nav="admin" data-role-only="admin" hidden class="nav-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-pure-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_person</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Directory</span>
+          </button>
+        </nav>
+
+        <!-- Zero-Login Role Switcher -->
+        <div role="group" aria-label="Switch active role" class="flex items-center gap-gutter-xs bg-surface-container-high/80 border border-outline-variant/50 rounded-full p-gutter-xs backdrop-blur-md shrink-0">
+          <button type="button" data-role-btn="student" aria-pressed="true" class="role-btn px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Student</span>
+          </button>
+          <button type="button" data-role-btn="organizer" aria-pressed="false" class="role-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-pure-white transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Organizer</span>
+          </button>
+          <button type="button" data-role-btn="admin" aria-pressed="false" class="role-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-pure-white transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Role Switch Toast -->
+    <div id="role-toast" hidden class="fixed top-20 right-gutter-lg z-40 flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-high/95 border border-primary/50 text-pure-white backdrop-blur-xl">
+      <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">swap_horiz</span>
+      <span id="role-toast-text" data-design-text-token="label-md" class="font-label text-label-md">Switched to Student View</span>
+    </div>
+
+    <!-- Main Content -->
+    <main id="top" class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Hero Greeting + KPI Pill -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: chip-with-icon -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/80 text-on-surface border border-primary/40 backdrop-blur-md">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">bolt</span>
+              <span id="kpi-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">18 Events Available</span>
+            </span>
+          </div>
+          <h1 id="hero-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+            Discover What&#39;s Happening on Campus
+          </h1>
+          <p id="hero-subtitle" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Instant RSVPs for hackathons, cultural nights, sports finals, and hands-on workshops—zero sign-in required.
+          </p>
+        </div>
+
+        <!-- Organizer Quick Actions (Visible in Organizer Role) -->
+        <div id="organizer-quick-actions" hidden class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-create-modal" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-primary-container/90 hover:bg-primary-container text-on-primary-container border border-primary/40 backdrop-blur-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Event</span>
+          </button>
+          <button id="open-all-participants" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-surface-container-high/80 hover:bg-surface-container-highest text-on-surface border border-outline-variant/60 backdrop-blur-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Participation Lists</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Admin Summary Strip (Visible in Admin Role) -->
+      <section id="admin-summary-strip" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Events</h2>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">event_available</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white tabular-nums">18</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">14 live · 3 featured · 1 draft</p>
+          </div>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Registrations</h2>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">how_to_reg</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white tabular-nums">1,482</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">+126 in the last 24 hours</p>
+          </div>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Organizers</h2>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">verified</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white tabular-nums">11</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Clubs, labs &amp; student unions</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Search + Campus Filter + Category Filter Pills (Student & Organizer) -->
+      <section id="discovery-controls" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-gutter-md">
+          <!-- Search Bar -->
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-[20px] text-outline absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search campus events" aria-label="Search campus events" class="w-full pl-11 pr-12 py-3 rounded-full bg-surface-container-low border border-outline-variant/50 text-pure-white placeholder:text-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/40">
+            <button id="campus-filter-btn" type="button" aria-label="Filter by campus location" title="Filter by campus" class="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant border border-outline-variant/40">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Category Pills -->
+        <div role="group" aria-label="Filter events by category" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+          <button type="button" data-cat="All" aria-pressed="true" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="cat-pill shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-primary-container text-on-primary-container border border-primary/50 backdrop-blur-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All Events</span>
+          </button>
+          <button type="button" data-cat="Tech" aria-pressed="false" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" class="cat-pill shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface-variant border border-outline-variant/50 backdrop-blur-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Tech</span>
+          </button>
+          <button type="button" data-cat="Sports" aria-pressed="false" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" class="cat-pill shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface-variant border border-outline-variant/50 backdrop-blur-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sports</span>
+          </button>
+          <button type="button" data-cat="Cultural" aria-pressed="false" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" class="cat-pill shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface-variant border border-outline-variant/50 backdrop-blur-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Cultural</span>
+          </button>
+          <button type="button" data-cat="Workshops" aria-pressed="false" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" class="cat-pill shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface-variant border border-outline-variant/50 backdrop-blur-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Workshops</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Event Cards Grid (Student & Organizer Views) -->
+      <section id="events-grid-section" aria-label="Campus events">
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Cards populated cleanly in HTML & hydrated for interactivity -->
+        </div>
+      </section>
+
+      <!-- Admin Moderation Table (Visible in Admin Role) -->
+      <section id="admin-moderation-section" hidden class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">Event Moderation &amp; Directory</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Click status pill to cycle state</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container border-b border-outline-variant/40">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Event</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Organizer</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Registrations</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status Toggle</span></th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body" class="divide-y divide-outline-variant/30"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Translucent Bottom Navigation Dock (Mobile) -->
+    <nav aria-label="Mobile dock" class="md:hidden fixed bottom-4 inset-x-4 z-30 flex items-center justify-around gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high/85 border border-outline-variant/60 backdrop-blur-xl">
+      <button type="button" data-nav="explore" class="dock-btn flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+      </button>
+      <button type="button" data-nav="saved" class="dock-btn flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">RSVPs</span>
+      </button>
+      <button type="button" data-nav="create" data-role-only="organizer,admin" hidden class="dock-btn flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Create</span>
+      </button>
+      <button type="button" data-nav="participants" data-role-only="organizer,admin" hidden class="dock-btn flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Roster</span>
+      </button>
+      <button type="button" data-nav="admin" data-role-only="admin" hidden class="dock-btn flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Event Detail Modal -->
+  <dialog id="detail-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface p-0 max-w-2xl w-full overflow-hidden backdrop:bg-scrim/80 backdrop:backdrop-blur-sm">
+    <div class="relative h-64 w-full bg-surface-container-high">
+      <img id="detail-img" src="images/image_1.png" alt class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/40 to-transparent"></div>
+      <button id="close-detail-modal" type="button" aria-label="Close event detail" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high/85 text-pure-white border border-outline-variant/60 backdrop-blur-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+      <div class="absolute bottom-4 left-6 right-6 flex flex-col gap-1">
+        <span id="detail-category" data-design-text-token="label-sm" class="self-start font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-primary-container/90 text-on-primary-container">Tech</span>
+        <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">AI &amp; Robotics Night</h2>
+      </div>
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </span>
+          <div>
+            <p id="detail-organizer" data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">Robotics &amp; AI Society</p>
+            <p id="detail-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Oct 24 · 6:30 PM · Innovation Hub</p>
+          </div>
+        </div>
+        <span id="detail-capacity" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-primary border border-primary/30 tabular-nums">240 / 300 Spots</span>
+      </div>
+      <div>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-pure-white mb-gutter-xs">About the Event</h3>
+        <p id="detail-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Live autonomous rover demos, student lightning talks, and hands-on computer vision booths with pizza and lab tours.</p>
+      </div>
+      <button id="detail-register-btn" type="button" class="w-full py-3 rounded-full bg-primary-container hover:bg-inverse-primary text-on-primary-container border border-primary/40 font-label text-label-lg transition-colors duration-state-change">
+        Register for Event
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Organizer Create Event Modal -->
+  <dialog id="create-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface p-gutter-lg max-w-lg w-full backdrop:bg-scrim/80 backdrop:backdrop-blur-sm">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">Create Campus Event</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Publish immediately to the Student feed—no approval queue.</p>
+      </div>
+      <button id="close-create-modal" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="create-event-form" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="ev-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Event Title</label>
+        <input id="ev-title" required type="text" placeholder="e.g. Midnight Design Sprint" class="rounded-md bg-surface-container-low border border-outline-variant/60 text-pure-white text-body-md px-3 py-2">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ev-cat" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Category</label>
+          <select id="ev-cat" class="rounded-md bg-surface-container-low border border-outline-variant/60 text-pure-white text-body-md px-3 py-2">
+            <option>Tech</option>
+            <option>Sports</option>
+            <option>Cultural</option>
+            <option>Workshops</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ev-cap" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Capacity</label>
+          <input id="ev-cap" type="number" value="150" min="10" class="rounded-md bg-surface-container-low border border-outline-variant/60 text-pure-white text-body-md px-3 py-2 tabular-nums">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ev-time" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Date &amp; Time</label>
+          <input id="ev-time" required type="text" value="Nov 08 · 6:00 PM" class="rounded-md bg-surface-container-low border border-outline-variant/60 text-pure-white text-body-md px-3 py-2">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ev-venue" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Venue</label>
+          <input id="ev-venue" required type="text" value="Design Studio B" class="rounded-md bg-surface-container-low border border-outline-variant/60 text-pure-white text-body-md px-3 py-2">
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="ev-desc" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Description</label>
+        <textarea id="ev-desc" rows="2" placeholder="What should students expect?" class="rounded-md bg-surface-container-low border border-outline-variant/60 text-pure-white text-body-md px-3 py-2"></textarea>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-create-modal" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant/50 font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-lg">Publish Event</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Organizer Participation List Drawer -->
+  <dialog id="participants-modal" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="rounded-xl bg-surface-container border border-outline-variant/60 text-on-surface p-gutter-lg max-w-2xl w-full backdrop:bg-scrim/80 backdrop:backdrop-blur-sm">
+    <header class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="part-title" data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">Participation List</h2>
+        <p id="part-subtitle" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">240 / 300 Registered</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="export-csv-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+          <span>Export CSV</span>
+        </button>
+        <button id="close-part-modal" type="button" aria-label="Close drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+    <div class="w-full overflow-x-auto rounded-lg border border-outline-variant/40 bg-surface-container-low">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container border-b border-outline-variant/40">
+          <tr>
+            <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Name</th>
+            <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Roll / ID</th>
+            <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Department</th>
+            <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Timestamp</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/30">
+          <tr><td class="px-gutter-md py-gutter-sm text-pure-white text-body-md">Maya Lin</td><td class="px-gutter-md py-gutter-sm text-primary font-mono text-mono-sm tabular-nums">CS-2026-0418</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant text-body-md">Computer Science</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant font-mono text-mono-sm tabular-nums">Oct 18 · 14:22</td></tr>
+          <tr><td class="px-gutter-md py-gutter-sm text-pure-white text-body-md">Arjun Mehta</td><td class="px-gutter-md py-gutter-sm text-primary font-mono text-mono-sm tabular-nums">EE-2025-0192</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant text-body-md">Electrical Eng.</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant font-mono text-mono-sm tabular-nums">Oct 18 · 15:09</td></tr>
+          <tr><td class="px-gutter-md py-gutter-sm text-pure-white text-body-md">Sofia Alvarez</td><td class="px-gutter-md py-gutter-sm text-primary font-mono text-mono-sm tabular-nums">DS-2027-0884</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant text-body-md">Data Science</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant font-mono text-mono-sm tabular-nums">Oct 19 · 09:41</td></tr>
+          <tr><td class="px-gutter-md py-gutter-sm text-pure-white text-body-md">Noah Kim</td><td class="px-gutter-md py-gutter-sm text-primary font-mono text-mono-sm tabular-nums">ME-2026-0305</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant text-body-md">Mechanical Eng.</td><td class="px-gutter-md py-gutter-sm text-on-surface-variant font-mono text-mono-sm tabular-nums">Oct 19 · 11:15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="d03a895a182c9ced===../../images/event_ai_robotics.jpg|||017f0d14b2037517===../../images/event_hackathon.jpg|||3323bfefd2b6a7a5===../../images/event_basketball.jpg|||2ec8bdc1411d03e2===../../images/event_indie_fest.jpg|||ec35984b7372c5ce===../../images/event_design_workshop.jpg|||ec35984b7372c5ce===../../images/event_design_workshop.jpg">
+    (function () {
+      const events = [
+        { id: 1, title: "AI & Robotics Night", category: "Tech", datetime: "Oct 24 · 6:30 PM", venue: "Innovation Hub", organizer: "Robotics & AI Society", registered: 240, capacity: 300, status: "Featured", img: "https://lh3.googleusercontent.com/aida/ALJJyrA4C7ZShosMgb4A69y5FCXo_dR8B0D37Hrfdh9mxjRpMAv1m2HTY8ZFppJ_gV-ayhzGrKwD6bfew-zL1xc_e-4PgeDphZ05E-jBE7PzvET2BHqYhQhdxUOKT20Xq8wwAzZ2XwMjP_SIaMfr8Z4EjHODw5qq9x-9udy1u7Pg4eI8pRe5OVQtgxInrAYMhlmb0dk9tlWIS2XUvQCJHZV-MD-YYvO-WkIqmW-XeqgyUycldNrfRKlErH9XMv-c", desc: "Live autonomous rover demos, student lightning talks, and hands-on computer vision booths with lab tours.", rsvped: false },
+        { id: 2, title: "Fall Hackathon Kickoff", category: "Tech", datetime: "Nov 02 · 5:00 PM", venue: "Main Auditorium", organizer: "ACM Student Chapter", registered: 312, capacity: 350, status: "Featured", img: "https://lh3.googleusercontent.com/aida/ALJJyrB_LL3OqNznLLxVHHEFwjGg9myqERy6C6a3NenUR7Ati6cJNN6rrbQtZE1l5lBSFOfx_e7qoUaS3_Ujsw4G2-RNgZXuz8H5gGsgovmry3TAHAfKMXCvd_2NG_JI8pzf3pfbrfio_u98vixlFX6l6Tbt9Z5AcZ7i8WYlZF5iQRzz61rLXcXEGmWXEVv_MWdxKXu9ldLwRd7AYecBeokvOppSMh-x6A5tQdgeX-zumccKf9RbzV9iGXVHsQ", desc: "36-hour campus build sprint with hardware kits, mentor office hours, and midnight espresso bar.", rsvped: true },
+        { id: 3, title: "Varsity Basketball Finals", category: "Sports", datetime: "Oct 27 · 7:30 PM", venue: "North Arena", organizer: "Campus Athletics", registered: 485, capacity: 600, status: "Live", img: "https://lh3.googleusercontent.com/aida/ALJJyrA1V2inIRpTsYwa-L-nGa8U7UX5YfTWO8q0VR67-951jO_Pfe2vXzX-8b1NXzmNoyhLuLHCOVc1E7-OIcq1E-2QDdknaW1HTdj3ofMaHXXVq7ltz1GqvfVlyrqiCOmaINekie0MSZ_hmW0dY0NHd2GLhHZ8GwA1n3ZDPyJnBMJS1aMWQgJQnSo8B9v5fUakWuYJdjqZAlLjaJzoHdknTlx7NZA03zw5eSmwotcmDHVWj-gyICsc4MM6OmM", desc: "Inter-college championship showdown under the spotlights. Free student section wristbands at entry.", rsvped: false },
+        { id: 4, title: "Indie Night Under the Stars", category: "Cultural", datetime: "Nov 05 · 8:00 PM", venue: "Amphitheater Lawn", organizer: "Music Collective", registered: 198, capacity: 250, status: "Featured", img: "https://lh3.googleusercontent.com/aida/ALJJyrAYzIjmwi7TddKD_VGMhXNzh6MK5TOpfY-DVmhn1nZV9VNk_EXkN0-jf4FIJi-ieZY58q1XxPw_F2gb1MJNliZiFU_rL1ZlMxw3RHQ2MkZgldMMpF4bo8qqrBlMJEHt2HJAYMB0VGOtA2jQ6lUzPw9UHtfiELtbEEMqIvxYcqH6DbNGO9o7_mQbEq91Z0e0rIeb0YwG-ROKQ2eiPgEzrZmC1i78bgennhsERTYG5rsVXX50nR-UH4Zu0wY", desc: "Four student bands, acoustic sets, and street-food pop-ups on the central lawn.", rsvped: false },
+        { id: 5, title: "UI/UX Prototyping Sprint", category: "Workshops", datetime: "Nov 09 · 3:00 PM", venue: "Design Studio B", organizer: "Design Guild", registered: 64, capacity: 80, status: "Draft", img: "https://lh3.googleusercontent.com/aida/ALJJyrC5JpMUIplVQwCeEdFJYn-I8oXlQpcom-l1QrRJPV-Mx-E5-_1CcoqlcB5JhMvqeNx_EWyBGjJb6I0ISsA3zXwYELVNdFn1Y9mzEZn42UFbUrU2nV7Wrmkmsca9XCqHcm18eb-YvOrOzl4b6cDBkGAU7HKbHrH-0pdtQKLBWKI1FxgSVyk9bvR0bKPbrhdV-mqHDgFiWXXsREBS3WAkW9EiUdSqvtAfhHEAqYZ8XIArdJg-jjLFfyWHJH7cSHMF", desc: "Interactive dark-mode interface workshop covering rapid wireframing and micro-interactions.", rsvped: false }
+      ];
+
+      let currentRole = "student";
+      let activeCat = "All";
+      let searchQuery = "";
+      let activeDetailId = 1;
+
+      const grid = document.getElementById("events-grid");
+      const adminBody = document.getElementById("admin-table-body");
+      const roleToast = document.getElementById("role-toast");
+      const roleToastText = document.getElementById("role-toast-text");
+
+      function showToast(msg) {
+        roleToastText.textContent = msg;
+        roleToast.hidden = false;
+        setTimeout(() => { roleToast.hidden = true; }, 2200);
+      }
+
+      function renderEvents() {
+        const filtered = events.filter(ev => {
+          const catOk = activeCat === "All" || ev.category === activeCat;
+          const q = searchQuery.trim().toLowerCase();
+          const qOk = !q || ev.title.toLowerCase().includes(q) || ev.venue.toLowerCase().includes(q) || ev.category.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        grid.innerHTML = filtered.map(ev => {
+          const btnText = currentRole === "organizer" ? "Participants" : (ev.rsvped ? "Registered ✓" : "Register");
+          const btnClass = ev.rsvped && currentRole !== "organizer"
+            ? "bg-success-container text-on-success-container border-success/40"
+            : "bg-primary-container/90 hover:bg-primary-container text-on-primary-container border-primary/40";
+          return `
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/40 flex flex-col justify-between">
+              <div class="relative h-56 w-full bg-surface-container-high overflow-hidden cursor-pointer" data-open-detail="${ev.id}">
+                <img src="${ev.img}" alt="${ev.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/60 to-transparent"></div>
+                <div class="absolute top-gutter-md left-gutter-md">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/80 text-pure-white border border-outline-variant/50 backdrop-blur-md">${ev.category}</span>
+                </div>
+                <header class="absolute bottom-gutter-md left-gutter-md right-gutter-md">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white text-balance">${ev.title}</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">${ev.datetime} · ${ev.venue}</p>
+                </header>
+              </div>
+              <footer class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="flex -space-x-2">
+                    <span class="w-7 h-7 rounded-full bg-primary-container border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-primary-container">AK</span>
+                    <span class="w-7 h-7 rounded-full bg-secondary-container border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-secondary-container">MR</span>
+                    <span class="w-7 h-7 rounded-full bg-surface-container-highest border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-surface">JL</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+${ev.registered} Registered</span>
+                </div>
+                <button type="button" data-card-action="${ev.id}" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full ${btnClass} border backdrop-blur-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">${btnText}</span>
+                </button>
+              </footer>
+            </article>`;
+        }).join("");
+
+        grid.querySelectorAll("[data-open-detail]").forEach(el => {
+          el.addEventListener("click", () => openDetail(Number(el.dataset.openDetail)));
+        });
+        grid.querySelectorAll("[data-card-action]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.cardAction);
+            if (currentRole === "organizer") {
+              openParticipants(id);
+            } else {
+              const ev = events.find(x => x.id === id);
+              ev.rsvped = !ev.rsvped;
+              ev.registered += ev.rsvped ? 1 : -1;
+              renderEvents();
+              showToast(ev.rsvped ? `Registered for ${ev.title}` : `Removed RSVP for ${ev.title}`);
+            }
+          });
+        });
+      }
+
+      function renderAdminTable() {
+        const statusStyles = {
+          Featured: "bg-primary-container/30 text-primary border-primary/40",
+          Live: "bg-success-container text-on-success-container border-success/40",
+          Draft: "bg-warning-container text-on-warning-container border-warning/40",
+          Archived: "bg-surface-container-high text-outline border-outline-variant/50"
+        };
+        adminBody.innerHTML = events.map(ev => `
+          <tr class="hover:bg-surface-container/60 transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm text-pure-white font-body text-body-md">${ev.title}</td>
+            <td class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">${ev.organizer}</td>
+            <td class="px-gutter-md py-gutter-sm text-primary font-mono text-mono-sm tabular-nums">${ev.registered} / ${ev.capacity}</td>
+            <td class="px-gutter-md py-gutter-sm">
+              <button type="button" data-cycle-status="${ev.id}" class="px-gutter-md py-gutter-xs rounded-full border font-label text-label-sm ${statusStyles[ev.status] || statusStyles.Live}">${ev.status}</button>
+            </td>
+          </tr>`).join("");
+
+        adminBody.querySelectorAll("[data-cycle-status]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const order = ["Featured", "Draft", "Archived", "Live"];
+            const ev = events.find(x => x.id === Number(btn.dataset.cycleStatus));
+            ev.status = order[(order.indexOf(ev.status) + 1) % order.length];
+            renderAdminTable();
+            showToast(`${ev.title} marked ${ev.status}`);
+          });
+        });
+      }
+
+      function setRole(role) {
+        currentRole = role;
+        document.querySelectorAll(".role-btn").forEach(b => {
+          const active = b.dataset.roleBtn === role;
+          b.setAttribute("aria-pressed", String(active));
+          b.className = active
+            ? "role-btn px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container transition-colors duration-state-change"
+            : "role-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-pure-white transition-colors duration-state-change";
+        });
+
+        document.querySelectorAll("[data-role-only]").forEach(el => {
+          const allowed = el.dataset.roleOnly.split(",");
+          el.hidden = !allowed.includes(role);
+        });
+
+        document.getElementById("organizer-quick-actions").hidden = role !== "organizer";
+        document.getElementById("admin-summary-strip").hidden = role !== "admin";
+        document.getElementById("admin-moderation-section").hidden = role !== "admin";
+        document.getElementById("discovery-controls").hidden = role === "admin";
+        document.getElementById("events-grid-section").hidden = role === "admin";
+
+        const titles = {
+          student: ["Discover What's Happening on Campus", "Instant RSVPs for hackathons, cultural nights, sports finals, and hands-on workshops—zero sign-in required."],
+          organizer: ["Manage Your Campus Events", "Publish new events in seconds, track live capacity, and export student participation rosters."],
+          admin: ["Campus Event Directory & Moderation", "Monitor campus-wide registration velocity, toggle featured highlights, and manage event visibility."]
+        };
+        document.getElementById("hero-title").textContent = titles[role][0];
+        document.getElementById("hero-subtitle").textContent = titles[role][1];
+
+        renderEvents();
+        if (role === "admin") renderAdminTable();
+        showToast(`Switched to ${role.charAt(0).toUpperCase() + role.slice(1)} View`);
+      }
+
+      function openDetail(id) {
+        activeDetailId = id;
+        const ev = events.find(x => x.id === id);
+        document.getElementById("detail-img").src = ev.img;
+        document.getElementById("detail-category").textContent = ev.category;
+        document.getElementById("detail-title").textContent = ev.title;
+        document.getElementById("detail-organizer").textContent = ev.organizer;
+        document.getElementById("detail-meta").textContent = `${ev.datetime} · ${ev.venue}`;
+        document.getElementById("detail-capacity").textContent = `${ev.registered} / ${ev.capacity} Spots`;
+        document.getElementById("detail-desc").textContent = ev.desc;
+        document.getElementById("detail-register-btn").textContent = ev.rsvped ? "Registered ✓ (Tap to Cancel)" : "Register for Event";
+        document.getElementById("detail-modal").showModal();
+      }
+
+      function openParticipants(id) {
+        const ev = events.find(x => x.id === id) || events[0];
+        document.getElementById("part-title").textContent = `${ev.title} — Participants`;
+        document.getElementById("part-subtitle").textContent = `${ev.registered} / ${ev.capacity} Registered`;
+        document.getElementById("participants-modal").showModal();
+      }
+
+      document.querySelectorAll(".role-btn").forEach(b => b.addEventListener("click", () => setRole(b.dataset.roleBtn)));
+      document.querySelectorAll(".cat-pill").forEach(p => {
+        p.addEventListener("click", () => {
+          activeCat = p.dataset.cat;
+          document.querySelectorAll(".cat-pill").forEach(x => {
+            const on = x === p;
+            x.setAttribute("aria-pressed", String(on));
+            x.className = on
+              ? "cat-pill shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-primary-container text-on-primary-container border border-primary/50 backdrop-blur-md transition-colors duration-state-change"
+              : "cat-pill shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest text-on-surface-variant border border-outline-variant/50 backdrop-blur-md transition-colors duration-state-change";
+          });
+          renderEvents();
+        });
+      });
+
+      document.getElementById("search-input").addEventListener("input", e => { searchQuery = e.target.value; renderEvents(); });
+      document.getElementById("close-detail-modal").addEventListener("click", () => document.getElementById("detail-modal").close());
+      document.getElementById("detail-register-btn").addEventListener("click", () => {
+        const ev = events.find(x => x.id === activeDetailId);
+        ev.rsvped = !ev.rsvped;
+        ev.registered += ev.rsvped ? 1 : -1;
+        document.getElementById("detail-modal").close();
+        renderEvents();
+        showToast(ev.rsvped ? `Registered for ${ev.title}` : `Removed RSVP for ${ev.title}`);
+      });
+
+      document.getElementById("open-create-modal").addEventListener("click", () => document.getElementById("create-modal").showModal());
+      document.getElementById("close-create-modal").addEventListener("click", () => document.getElementById("create-modal").close());
+      document.getElementById("cancel-create-modal").addEventListener("click", () => document.getElementById("create-modal").close());
+      document.getElementById("create-event-form").addEventListener("submit", e => {
+        e.preventDefault();
+        events.unshift({
+          id: Date.now(),
+          title: document.getElementById("ev-title").value,
+          category: document.getElementById("ev-cat").value,
+          datetime: document.getElementById("ev-time").value,
+          venue: document.getElementById("ev-venue").value,
+          organizer: "Campus Organizer",
+          registered: 1,
+          capacity: Number(document.getElementById("ev-cap").value) || 150,
+          status: "Live",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrC5JpMUIplVQwCeEdFJYn-I8oXlQpcom-l1QrRJPV-Mx-E5-_1CcoqlcB5JhMvqeNx_EWyBGjJb6I0ISsA3zXwYELVNdFn1Y9mzEZn42UFbUrU2nV7Wrmkmsca9XCqHcm18eb-YvOrOzl4b6cDBkGAU7HKbHrH-0pdtQKLBWKI1FxgSVyk9bvR0bKPbrhdV-mqHDgFiWXXsREBS3WAkW9EiUdSqvtAfhHEAqYZ8XIArdJg-jjLFfyWHJH7cSHMF",
+          desc: document.getElementById("ev-desc").value || "Newly published campus event.",
+          rsvped: false
+        });
+        document.getElementById("create-modal").close();
+        e.target.reset();
+        renderEvents();
+        showToast("Event published to campus feed");
+      });
+
+      document.getElementById("open-all-participants").addEventListener("click", () => openParticipants(1));
+      document.getElementById("close-part-modal").addEventListener("click", () => document.getElementById("participants-modal").close());
+      document.getElementById("export-csv-btn").addEventListener("click", () => showToast("Participant roster CSV prepared"));
+
+      renderEvents();
+    })();
+  </script>
+
+
+</body></html>

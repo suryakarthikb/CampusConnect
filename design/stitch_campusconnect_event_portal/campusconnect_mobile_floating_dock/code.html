@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#00A6E0',
+        'on-secondary-container': '#00374D',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-dim': '#10131A',
+        'surface-bright': '#363940',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#191C22',
+        'surface-container': '#1D2026',
+        'surface-container-high': '#272A31',
+        'surface-container-highest': '#32353C',
+        'on-surface': '#E1E2EB',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2EB',
+        'inverse-on-surface': '#2E3037',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'pure-white': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .ambient-glow {
+      background: radial-gradient(85% 40% at 50% 0%, rgba(37, 99, 235, 0.24) 0%, rgba(11, 14, 20, 0) 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased">
+  <div class="min-h-[884px] relative overflow-x-hidden pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-72"></div>
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant/40 bg-surface-container-lowest/85 backdrop-blur-xl">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded-full bg-primary-container/90 border border-primary/40 flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-pure-white">CampusConnect</span>
+        </a>
+
+        <!-- Compact Role Switcher -->
+        <div role="group" aria-label="Role switcher" class="flex items-center gap-0.5 bg-surface-container-high/80 border border-outline-variant/50 rounded-full p-0.5 backdrop-blur-md">
+          <button type="button" data-role="student" aria-pressed="true" class="m-role px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Student</button>
+          <button type="button" data-role="organizer" aria-pressed="false" class="m-role px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm">Org</button>
+          <button type="button" data-role="admin" aria-pressed="false" class="m-role px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm">Admin</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="relative z-10 px-gutter-md pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Hero Greeting + KPI Pill -->
+      <section class="flex flex-col gap-gutter-sm">
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="self-start inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/80 text-on-surface border border-primary/40 backdrop-blur-md">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">bolt</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">18 Events Available</span>
+        </span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-pure-white text-balance">
+          Campus Events, Live Tonight
+        </h1>
+      </section>
+
+      <!-- Search + Location Icon -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="relative">
+          <span class="material-symbols-outlined text-[20px] text-outline absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search campus events" aria-label="Search campus events" class="w-full pl-11 pr-12 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/50 text-pure-white placeholder:text-outline font-body text-body-md">
+          <button type="button" aria-label="Filter by campus location" class="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/40">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Filter Pills -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+          <button type="button" aria-pressed="true" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary/50 font-label text-label-md">All Events</button>
+          <button type="button" aria-pressed="false" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/70 text-on-surface-variant border border-outline-variant/50 font-label text-label-md">Tech</button>
+          <button type="button" aria-pressed="false" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/70 text-on-surface-variant border border-outline-variant/50 font-label text-label-md">Sports</button>
+          <button type="button" aria-pressed="false" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/70 text-on-surface-variant border border-outline-variant/50 font-label text-label-md">Cultural</button>
+          <button type="button" aria-pressed="false" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/70 text-on-surface-variant border border-outline-variant/50 font-label text-label-md">Workshops</button>
+        </div>
+      </section>
+
+      <!-- Rounded Media Cards -->
+      <section class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/40 flex flex-col">
+          <div class="relative h-52 w-full bg-surface-container-high">
+            <img src="images/image_1.png" alt="AI and Robotics Night" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/80 text-pure-white border border-outline-variant/50 backdrop-blur-md font-label text-label-sm">Tech</span>
+            <header class="absolute bottom-3 left-4 right-4">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">AI &amp; Robotics Night</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Oct 24 · 6:30 PM · Innovation Hub</p>
+            </header>
+          </div>
+          <footer class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex -space-x-2">
+                <span class="w-7 h-7 rounded-full bg-primary-container border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-primary-container">AK</span>
+                <span class="w-7 h-7 rounded-full bg-secondary-container border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-secondary-container">MR</span>
+                <span class="w-7 h-7 rounded-full bg-surface-container-highest border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-surface">JL</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+240 Registered</span>
+            </div>
+            <button type="button" class="px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-primary-container/90 text-on-primary-container border border-primary/40 font-label text-label-md">Register</button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/40 flex flex-col">
+          <div class="relative h-52 w-full bg-surface-container-high">
+            <img src="images/image_2.png" alt="Indie Night Under the Stars" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/80 text-pure-white border border-outline-variant/50 backdrop-blur-md font-label text-label-sm">Cultural</span>
+            <header class="absolute bottom-3 left-4 right-4">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">Indie Night Under the Stars</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Nov 05 · 8:00 PM · Amphitheater Lawn</p>
+            </header>
+          </div>
+          <footer class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex -space-x-2">
+                <span class="w-7 h-7 rounded-full bg-primary-container border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-primary-container">SA</span>
+                <span class="w-7 h-7 rounded-full bg-secondary-container border-2 border-surface-container-low inline-flex items-center justify-center text-label-sm text-on-secondary-container">NK</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+198 Registered</span>
+            </div>
+            <button type="button" class="px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-primary-container/90 text-on-primary-container border border-primary/40 font-label text-label-md">Register</button>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating Translucent Bottom Navigation Dock -->
+    <nav aria-label="Bottom dock" class="fixed bottom-4 inset-x-4 z-30 flex items-center justify-around px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high/85 border border-outline-variant/60 backdrop-blur-xl">
+      <button type="button" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">RSVPs</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Create</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 px-gutter-md py-gutter-xs rounded-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Roster</span>
+      </button>
+    </nav>
+  </div>
+
+
+</body></html>

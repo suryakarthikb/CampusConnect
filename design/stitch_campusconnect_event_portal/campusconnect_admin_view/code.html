@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect — Admin View</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#00A6E0',
+        'on-secondary-container': '#00374D',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-dim': '#10131A',
+        'surface-bright': '#363940',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#191C22',
+        'surface-container': '#1D2026',
+        'surface-container-high': '#272A31',
+        'surface-container-highest': '#32353C',
+        'on-surface': '#E1E2EB',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2EB',
+        'inverse-on-surface': '#2E3037',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'pure-white': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .ambient-glow { background: radial-gradient(65% 42% at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(11, 14, 20, 0) 100%); }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative overflow-x-hidden pb-16" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="ambient-glow pointer-events-none absolute inset-x-0 top-0 h-96"></div>
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant/40 bg-surface-container-lowest/80 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-9 h-9 rounded-full bg-primary-container/90 border border-primary/40 flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">CampusConnect</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs bg-surface-container-high/70 border border-outline-variant/50 rounded-full p-gutter-xs backdrop-blur-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-md">Explore</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-md">Participants</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Directory</span>
+        </nav>
+
+        <div role="group" aria-label="Switch active role" class="flex items-center gap-gutter-xs bg-surface-container-high/80 border border-outline-variant/50 rounded-full p-gutter-xs backdrop-blur-md">
+          <span class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-md">Student</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-md">Organizer</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="relative z-10 max-w-7xl mx-auto px-gutter-xl pt-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Role-Switch Confirmation + Heading -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="self-start inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/80 text-primary border border-primary/40 font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span>Active Role: Admin Console (Instant Switch)</span>
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-pure-white">Campus Event Moderation</h1>
+        </div>
+      </section>
+
+      <!-- Compact Dark Summary Strip -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Events</h2>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">event_available</span>
+          </header>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white tabular-nums">18</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">14 live · 3 featured · 1 draft</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Registrations</h2>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">how_to_reg</span>
+          </header>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white tabular-nums">1,482</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">+126 in the last 24h</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-low border border-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Organizers</h2>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">verified</span>
+          </header>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white tabular-nums">11</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Clubs, labs &amp; unions</p>
+        </article>
+      </section>
+
+      <!-- Event Moderation Table with Quick Status Toggles -->
+      <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full rounded-xl bg-surface-container-low border border-outline-variant/40 overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container border-b border-outline-variant/40">
+            <tr>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Event</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Organizer</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Registrations</th>
+              <th scope="col" class="px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md">Quick Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/30">
+            <tr>
+              <td class="px-gutter-md py-gutter-md text-pure-white text-body-md">AI &amp; Robotics Night</td>
+              <td class="px-gutter-md py-gutter-md text-on-surface-variant text-body-md">Robotics &amp; AI Society</td>
+              <td class="px-gutter-md py-gutter-md text-primary font-mono text-mono-sm tabular-nums">240 / 300</td>
+              <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Featured</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Draft</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Archive</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-gutter-md py-gutter-md text-pure-white text-body-md">Fall Hackathon Kickoff</td>
+              <td class="px-gutter-md py-gutter-md text-on-surface-variant text-body-md">ACM Student Chapter</td>
+              <td class="px-gutter-md py-gutter-md text-primary font-mono text-mono-sm tabular-nums">312 / 350</td>
+              <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Featured</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Draft</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Archive</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-gutter-md py-gutter-md text-pure-white text-body-md">UI/UX Prototyping Sprint</td>
+              <td class="px-gutter-md py-gutter-md text-on-surface-variant text-body-md">Design Guild</td>
+              <td class="px-gutter-md py-gutter-md text-primary font-mono text-mono-sm tabular-nums">64 / 80</td>
+              <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Featured</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Draft</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Archive</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-gutter-md py-gutter-md text-pure-white text-body-md">Summer Orientation Mixer</td>
+              <td class="px-gutter-md py-gutter-md text-on-surface-variant text-body-md">Student Union</td>
+              <td class="px-gutter-md py-gutter-md text-outline font-mono text-mono-sm tabular-nums">410 / 410</td>
+              <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Featured</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">Draft</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Archive</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

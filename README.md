@@ -29,8 +29,13 @@ flask --app app run --debug
 | POST | `/api/registrations` | JSON body: `user_id`, `event_id`; returns 201 or 409 |
 | GET | `/api/me/registrations?user_id=<uuid>` | List registrations for the supplied user |
 | GET | `/api/events/<event_id>/registrations?organizer_id=<uuid>` | List attendees after checking organizer ID |
+| GET | `/api/users?role=student` | List profiles available for instant role switching |
+| DELETE | `/api/registrations/<registration_id>?user_id=<uuid>` | Cancel a registration and return its seat |
+| POST | `/api/events` | Create an event with `organizer_id`, `title`, `capacity`, and `status` |
+| PATCH | `/api/events/<event_id>` | Edit title, capacity, or open/closed status |
+| DELETE | `/api/events/<event_id>?organizer_id=<uuid>` | Delete an event and its registrations |
 
-CORS is enabled for all origins. No authentication is implemented; user and organizer IDs are supplied by the caller.
+CORS is enabled for all origins. No authentication is implemented; user and organizer IDs are supplied by the caller. The UI's Student switch includes database users with the existing `attendee` role.
 
 ## Deploy on Render
 
@@ -41,4 +46,22 @@ The repository includes `render.yaml`. In Render, create a Blueprint from the Gi
 
 The Blueprint uses `backend/` as the service root, installs `backend/requirements.txt`, and starts the app with Gunicorn.
 
-Because the API uses the Supabase publishable key without user authentication, the Supabase tables must have grants and Row Level Security policies that allow the intended `anon` operations. Keep the service-role key out of this app and out of GitHub.
+## Frontend
+
+The React/Vite app is in `frontend/` and the repository pins Node.js 22.12.0 for Render. For local development, start the Flask API, then run:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Copy `frontend/.env.example` to `frontend/.env` if the API is not at `http://127.0.0.1:5000`, and set `VITE_API_URL` to the backend base URL. The Render Blueprint also defines the frontend as a static site; set its `VITE_API_URL` to the deployed Flask service URL.
+
+For Vercel, import the repository with **Root Directory** set to `frontend`. The included `frontend/vercel.json` sets Vite, `npm ci --include=dev`, `npm run build`, the `dist` output directory, and an SPA rewrite to `index.html`. Add `VITE_API_URL` in Vercel's Production and Preview environments with `https://campusconnect-4z3j.onrender.com` (the backend origin, without `/api`). The app refuses non-HTTPS API URLs in production and displays an actionable error if the variable is missing.
+
+Before using registrations, apply [`database/registration_capacity.sql`](database/registration_capacity.sql) in the Supabase SQL Editor. It adds unique and lookup indexes, exact registration counts, and atomic RPCs for registration, event edits, and event deletion. Supabase grants and Row Level Security policies still need to allow the required `anon` operations; the app uses the publishable key and does not authenticate users.
+
+Run the local workflow checks with `npm test` from `frontend/` and `python -m unittest discover -s tests -v` from `backend/`.
+
+Because the API uses the Supabase publishable key without user authentication, the Supabase `anon` role needs `SELECT` on `users`, `events`, and `registrations`, `INSERT` and `DELETE` on `registrations`, `INSERT`/`UPDATE`/`DELETE` on `events`, and `EXECUTE` on the three RPCs in the migration. Row Level Security policies must let the anonymous registration count read all event registrations; otherwise the API cannot enforce capacity correctly. Keep the service-role key out of this app and out of GitHub.

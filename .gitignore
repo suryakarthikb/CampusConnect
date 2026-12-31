@@ -11,6 +11,8 @@ venv/
 .venv/
 **/venv/
 **/.venv/
+node_modules/
+**/node_modules/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -23,3 +25,6 @@ backend/skills-lock.json
 backend/data/
 .vscode/
 .idea/
+.vercel/
+**/.vercel/
+coverage/
